@@ -315,4 +315,7 @@
     <string name="lock_again_15m">Na 15 minuten weg</string>
     <string name="lock_again_1h">Na 1 uur weg</string>
     <string name="lock_again_restart">Alleen wanneer de app opnieuw start</string>
+    <string name="pulse_appearance">Weergave</string>
+    <string name="pulse_wallpaper">Kleur uit je achtergrond</string>
+    <string name="pulse_wallpaper_subtitle">Gebruik de kleur van je achtergrond als accentkleur in plaats van die van de app</string>
 </resources>

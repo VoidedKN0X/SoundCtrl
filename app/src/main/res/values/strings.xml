@@ -266,4 +266,7 @@
     <string name="settings_file_imported">Settings imported</string>
     <string name="settings_file_on">On</string>
     <string name="settings_file_off">Off</string>
+    <string name="pulse_appearance">Appearance</string>
+    <string name="pulse_wallpaper">Colour from wallpaper</string>
+    <string name="pulse_wallpaper_subtitle">Use your wallpaper\'s colour as the accent instead of this app\'s own</string>
 </resources>
