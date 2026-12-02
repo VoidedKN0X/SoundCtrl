@@ -1,5 +1,7 @@
 package com.vknxworks.soundctrl
 
+import com.vknxworks.soundctrl.ui.theme.PulseStatusBarHost
+import com.vknxworks.soundctrl.ui.theme.LocalCtrlColors
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -51,7 +53,9 @@ fun CtrlWindow(activity: ComponentActivity, content: @Composable () -> Unit) {
         activity.setRecentsScreenshotEnabled(!blankRecents)
     }
     SoundCtrlTheme(dark) {
-        AppLockGate { content() }
+        PulseStatusBarHost(LocalCtrlColors.current.isDark) {
+            AppLockGate { content() }
+        }
     }
 }
 

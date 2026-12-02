@@ -4,6 +4,15 @@ What changed in each SoundCtrl release. Every release on the [Releases page](htt
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.10.0 (2026-12-02)
+
+Built and checked by CI only: nothing in this release had been run on a phone when it was published.
+
+### Changed
+
+- **The Pulse ring on the main screen.** The device screen now shows the battery inside a glowing ring, with the left, right and case batteries under it and the firmware details below.
+- **The status bar follows the theme.** The strip behind the clock and icons now shows the app's soft accent glow over its background instead of plain black (or white), and lists scroll softly under it instead of stopping at a hard edge.
+
 ## v0.9.0 (2026-12-02)
 
 Built and checked by CI only: nothing in this release had been run on a phone when it was published.

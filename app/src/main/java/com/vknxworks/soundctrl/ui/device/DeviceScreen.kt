@@ -1,5 +1,6 @@
 package com.vknxworks.soundctrl.ui.device
 
+import com.vknxworks.soundctrl.ui.theme.PulseRingHero
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -407,19 +408,28 @@ private fun TourPro3SmartTalk(s: DeviceSession, st: DeviceState, act: (suspend (
 
 @Composable
 private fun Header(st: DeviceState) {
-    CtrlHeroCard(
-        label = st.product?.name ?: stringResource(R.string.unknown_model),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = Gutter, vertical = 8.dp),
-        meta = st.pid?.let { stringResource(R.string.product_id) + " " + it },
+    // Pulse: the battery as one glowing ring, the percentage inside, the other batteries under it.
+    val main = st.battery ?: listOfNotNull(st.batteryLeft, st.batteryRight).minByOrNull { it.percent }
+    PulseRingHero(
+        value = main?.percent?.toString() ?: "—",
+        unit = if (main != null) "%" else null,
+        label = stringResource(R.string.battery),
+        fraction = (main?.percent ?: 0) / 100f,
+        line = st.product?.name ?: stringResource(R.string.unknown_model),
+        sub = listOfNotNull(
+            st.batteryLeft?.let { stringResource(R.string.battery_left) + " " + batteryText(it) },
+            st.batteryRight?.let { stringResource(R.string.battery_right) + " " + batteryText(it) },
+            st.batteryCase?.let { stringResource(R.string.battery_case) + " " + batteryText(it) },
+        ).joinToString(", ").ifBlank { null },
+        modifier = Modifier.padding(vertical = 4.dp),
     ) {
         StatusTag(stringResource(if (st.connected) R.string.connected else R.string.not_connected), st.connected)
-        InfoLine(stringResource(R.string.firmware), st.firmware)
-        st.partnerFirmware?.let { InfoLine(stringResource(R.string.firmware_partner), it) }
-        st.caseFirmware?.let { InfoLine(stringResource(R.string.firmware_case), it) }
-        if (st.battery != null || (st.batteryLeft == null && st.batteryRight == null)) InfoLine(stringResource(R.string.battery), batteryText(st.battery))
-        st.batteryLeft?.let { InfoLine(stringResource(R.string.battery_left), batteryText(it)) }
-        st.batteryRight?.let { InfoLine(stringResource(R.string.battery_right), batteryText(it)) }
-        st.batteryCase?.let { InfoLine(stringResource(R.string.battery_case), batteryText(it)) }
+        Column(Modifier.fillMaxWidth()) {
+            InfoLine(stringResource(R.string.firmware), st.firmware)
+            st.partnerFirmware?.let { InfoLine(stringResource(R.string.firmware_partner), it) }
+            st.caseFirmware?.let { InfoLine(stringResource(R.string.firmware_case), it) }
+            st.pid?.let { InfoLine(stringResource(R.string.product_id), it) }
+        }
     }
 }
 
