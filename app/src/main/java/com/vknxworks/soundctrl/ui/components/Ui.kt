@@ -1,4 +1,5 @@
 package com.vknxworks.soundctrl.ui.components
+import com.vknxworks.soundctrl.ui.theme.glass
 
 import com.vknxworks.soundctrl.ui.theme.PulseColors
 import androidx.compose.foundation.background
@@ -163,7 +164,7 @@ fun Group(
         Column(
             Modifier
                 .fillMaxWidth()
-                .clip(CtrlShapes.Card),
+                .glass(),
         ) {
             GroupDividers(content)
         }
