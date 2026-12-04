@@ -1,4 +1,7 @@
 package com.vknxworks.soundctrl.ui.device
+import com.vknxworks.soundctrl.ui.theme.secretTaps
+import com.vknxworks.soundctrl.ui.theme.EggKind
+import com.vknxworks.soundctrl.ui.theme.rememberEgg
 
 import com.vknxworks.soundctrl.ui.theme.PulseRingHero
 import android.widget.Toast
@@ -410,6 +413,9 @@ private fun TourPro3SmartTalk(s: DeviceSession, st: DeviceState, act: (suspend (
 private fun Header(st: DeviceState) {
     // Pulse: the battery as one glowing ring, the percentage inside, the other batteries under it.
     val main = st.battery ?: listOfNotNull(st.batteryLeft, st.batteryRight).minByOrNull { it.percent }
+    // Easter egg: there's no volume dial to turn up to 11, so tap the ring 11 times instead.
+    val elevenEgg = rememberEgg()
+    val eleven = stringResource(R.string.egg_eleven)
     PulseRingHero(
         value = main?.percent?.toString() ?: "—",
         unit = if (main != null) "%" else null,
@@ -421,7 +427,7 @@ private fun Header(st: DeviceState) {
             st.batteryRight?.let { stringResource(R.string.battery_right) + " " + batteryText(it) },
             st.batteryCase?.let { stringResource(R.string.battery_case) + " " + batteryText(it) },
         ).joinToString(", ").ifBlank { null },
-        modifier = Modifier.padding(vertical = 4.dp),
+        modifier = Modifier.padding(vertical = 4.dp).secretTaps(count = 11, windowMs = 700) { elevenEgg.fire(eleven, EggKind.Disco) },
     ) {
         StatusTag(stringResource(if (st.connected) R.string.connected else R.string.not_connected), st.connected)
         Column(Modifier.fillMaxWidth()) {
