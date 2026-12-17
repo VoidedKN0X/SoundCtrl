@@ -12,6 +12,15 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/VoidedKN0X/SoundCtrl"><img src=".github/assets/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a>
 
+## Screenshots
+
+<p>
+<img src=".github/assets/screenshots/1-earbuds.png" width="200" alt="Earbuds">
+<img src=".github/assets/screenshots/2-earbuds-settings.png" width="200" alt="Earbuds settings">
+<img src=".github/assets/screenshots/3-speaker.png" width="200" alt="Speaker">
+<img src=".github/assets/screenshots/4-devices-light.png" width="200" alt="Devices light">
+</p>
+
 ## Features
 
 - **Your devices in one list:** headphones, earbuds and speakers, remembered on this phone with their model, firmware and last battery level. **Look for devices** finds JBL devices nearby.
