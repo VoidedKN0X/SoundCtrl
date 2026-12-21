@@ -69,26 +69,6 @@ SoundCtrl knows every model in the JBL apps' own lists (about 160). What it can 
 
 **Automatic updates:** on your phone, tap the Obtainium button above. Install [Obtainium](https://github.com/ImranR98/Obtainium) first; the button adds SoundCtrl and installs every new release for you. If the button doesn't open the app, add `https://github.com/VoidedKN0X/SoundCtrl` in Obtainium by hand.
 
-## Getting started
-
-- **Allow nearby devices** when asked, and turn Bluetooth on.
-- **Look for devices:** switch your JBL device on. Headphones already paired with the phone show up straight away. Tap one to connect.
-- **A device:** battery and firmware at the top, then its settings. **Refresh** reads everything again, **Disconnect** frees it for another phone.
-- **Reconnecting:** while SoundCtrl is open it stays with the device you opened. If the connection drops (earbuds back in the case, Bluetooth switched off, out of range), the device page shows **Reconnecting…** and SoundCtrl tries again after 2, 5 and 10 seconds and then every 30 seconds, and at once when your phone connects to the device again. If a device can't be reached when you open it, SoundCtrl waits and connects as soon as your phone connects to it. Only **Disconnect** stops this. Nothing runs in the background: when SoundCtrl is closed it doesn't try.
-- **Firmware update** (on the device page): **Check for update**, then **Download**, then **Install**. Read the warning first: firmware writing has not been tested on a real device yet.
-- **Settings** (profile picture): **Reconnect to the last device** opens the last device when SoundCtrl starts, and waits for it if it isn't connected to your phone yet (for earbuds: take them out of the case); forget devices, privacy and the settings file.
-
-Close the JBL app on other phones first: a device usually talks to one app at a time.
-
-## Firmware updates
-
-- **Check for update** sends one anonymous HTTPS request to Harman's public file server (`storage.harman.com` or `appstorage.onecloud.harman.com`). The address contains only your model's product id (for example `…/ota/2101/ota_config.json`). Nothing else about you, your phone or the device is sent.
-- The image is downloaded from the same server and must match the MD5 the server gives. If the connection drops, SoundCtrl tries again by itself up to three times, each time asking only for the part that's still missing (an HTTP range request, with `If-Range` so a file that changed on the server is fetched whole). After that, **Resume download** carries on from where it stopped. The part already received is kept in memory only, never on disk, so closing SoundCtrl starts the download over. A file you load yourself must match the MD5 you type in, and you give its version, so SoundCtrl can refuse anything that isn't newer.
-- Before sending, SoundCtrl checks: the version is newer than the device's, every battery is at 50 % or more, and (speakers) nothing is playing and the speaker isn't in a PartyBoost, Auracast or stereo group.
-- The transfer runs with a notification and can be stopped. The device decides what to ask for next, so after a stop or a dropped connection the next attempt continues where it stopped. The device checks the image (CRC or signature) before it switches to it.
-- **Not tested on a real device yet.** The confirm dialog says so too. If in doubt, use the JBL app for updates until someone has confirmed your model.
-- Some chip families (Airoha, the BES update library, Harman's older update manager, Avnera) aren't supported for writing: SoundCtrl shows "Update from this app isn't available for this model yet" and only checks the version.
-
 ## Is it safe to install?
 
 - **Open source.** All of SoundCtrl's code is in this repo, under the GPL-3.0 licence. Anyone can read it.
@@ -122,6 +102,26 @@ Close the JBL app on other phones first: a device usually talks to one app at a 
 
 See [Privacy](#privacy) for what happens to your data.
 
+## Getting started
+
+- **Allow nearby devices** when asked, and turn Bluetooth on.
+- **Look for devices:** switch your JBL device on. Headphones already paired with the phone show up straight away. Tap one to connect.
+- **A device:** battery and firmware at the top, then its settings. **Refresh** reads everything again, **Disconnect** frees it for another phone.
+- **Reconnecting:** while SoundCtrl is open it stays with the device you opened. If the connection drops (earbuds back in the case, Bluetooth switched off, out of range), the device page shows **Reconnecting…** and SoundCtrl tries again after 2, 5 and 10 seconds and then every 30 seconds, and at once when your phone connects to the device again. If a device can't be reached when you open it, SoundCtrl waits and connects as soon as your phone connects to it. Only **Disconnect** stops this. Nothing runs in the background: when SoundCtrl is closed it doesn't try.
+- **Firmware update** (on the device page): **Check for update**, then **Download**, then **Install**. Read the warning first: firmware writing has not been tested on a real device yet.
+- **Settings** (profile picture): **Reconnect to the last device** opens the last device when SoundCtrl starts, and waits for it if it isn't connected to your phone yet (for earbuds: take them out of the case); forget devices, privacy and the settings file.
+
+Close the JBL app on other phones first: a device usually talks to one app at a time.
+
+## Firmware updates
+
+- **Check for update** sends one anonymous HTTPS request to Harman's public file server (`storage.harman.com` or `appstorage.onecloud.harman.com`). The address contains only your model's product id (for example `…/ota/2101/ota_config.json`). Nothing else about you, your phone or the device is sent.
+- The image is downloaded from the same server and must match the MD5 the server gives. If the connection drops, SoundCtrl tries again by itself up to three times, each time asking only for the part that's still missing (an HTTP range request, with `If-Range` so a file that changed on the server is fetched whole). After that, **Resume download** carries on from where it stopped. The part already received is kept in memory only, never on disk, so closing SoundCtrl starts the download over. A file you load yourself must match the MD5 you type in, and you give its version, so SoundCtrl can refuse anything that isn't newer.
+- Before sending, SoundCtrl checks: the version is newer than the device's, every battery is at 50 % or more, and (speakers) nothing is playing and the speaker isn't in a PartyBoost, Auracast or stereo group.
+- The transfer runs with a notification and can be stopped. The device decides what to ask for next, so after a stop or a dropped connection the next attempt continues where it stopped. The device checks the image (CRC or signature) before it switches to it.
+- **Not tested on a real device yet.** The confirm dialog says so too. If in doubt, use the JBL app for updates until someone has confirmed your model.
+- Some chip families (Airoha, the BES update library, Harman's older update manager, Avnera) aren't supported for writing: SoundCtrl shows "Update from this app isn't available for this model yet" and only checks the version.
+
 ## App lock
 
 Turn the app lock on under **Settings > Privacy and security > App lock**. It's off until you turn it on.
@@ -143,6 +143,10 @@ Turn the app lock on under **Settings > Privacy and security > App lock**. It's 
 - **No JBL cloud:** no sign-in, no PersoniFi, no product pictures, no app configuration downloaded from Harman.
 - **Settings file:** holds only SoundCtrl's settings. Importing one can make SoundCtrl stricter (hide switches on, a shorter lock time) but never less private, and it never touches the app lock.
 - The Support, Report a bug, Source code and Licence links on the You page open in your browser, only when you tap them.
+
+## Security
+
+Found a security problem? Please don't open a public issue: [report it privately](https://github.com/VoidedKN0X/SoundCtrl/security/advisories/new). [SECURITY.md](SECURITY.md) says what counts, which versions get fixes and how releases are built and protected.
 
 ## How SoundCtrl is made
 
