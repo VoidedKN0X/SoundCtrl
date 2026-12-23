@@ -58,6 +58,18 @@
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
 
+        <!-- The Quick Settings tile "Noise control"; only Android can bind it, and only after you add it. -->
+        <service
+            android:name=".device.NoiseTile"
+            android:exported="true"
+            android:icon="@drawable/tile_noise"
+            android:label="@string/noise_control"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <!-- No downloadable emoji font: don't let androidx.emoji2 look one up from a font provider
              at start-up. Emoji are drawn with the phone's own emoji font instead. -->
         <provider

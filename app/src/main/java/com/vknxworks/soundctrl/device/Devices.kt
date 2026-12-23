@@ -302,6 +302,7 @@ class Devices(private val context: Context, private val scope: CoroutineScope) {
 
     /** Is SoundCtrl on screen? Sessions only retry while it is ([setForeground]). */
     private val foreground = MutableStateFlow(false)
+    val onScreen: Boolean get() = foreground.value
 
     /**
      * Opens (or reuses) the connection to [address]. Only one device is connected at a time. A session that is

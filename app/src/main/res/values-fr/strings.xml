@@ -346,4 +346,11 @@
     <string name="island_reduce_transparency_subtitle">Des panneaux pleins au lieu du verre, sans flou</string>
     <!-- Easter eggs -->
     <string name="egg_eleven">Celui-ci monte jusqu\'à onze 🎸</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_tap">Touchez pour le mode suivant</string>
+    <string name="tile_connecting">Connexion…</string>
+    <string name="tile_not_reached">Injoignable</string>
+    <string name="tile_not_changed">Non modifié</string>
+    <string name="tile_busy">Mise à jour en cours</string>
 </resources>

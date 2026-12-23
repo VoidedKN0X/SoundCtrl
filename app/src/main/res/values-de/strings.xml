@@ -346,4 +346,11 @@
     <string name="island_reduce_transparency_subtitle">Feste Flächen statt Glas, nichts verschwommen</string>
     <!-- Easter eggs -->
     <string name="egg_eleven">Dieser geht bis elf 🎸</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_tap">Tippen für den nächsten Modus</string>
+    <string name="tile_connecting">Verbinden…</string>
+    <string name="tile_not_reached">Nicht erreicht</string>
+    <string name="tile_not_changed">Nicht geändert</string>
+    <string name="tile_busy">Update läuft</string>
 </resources>

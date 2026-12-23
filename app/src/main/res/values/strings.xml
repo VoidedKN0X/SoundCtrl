@@ -273,4 +273,11 @@
     <string name="island_reduce_transparency_subtitle">Solid panels instead of glass, nothing blurred</string>
     <!-- Easter eggs -->
     <string name="egg_eleven">This one goes to eleven 🎸</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_tap">Tap for the next mode</string>
+    <string name="tile_connecting">Connecting…</string>
+    <string name="tile_not_reached">Not reached</string>
+    <string name="tile_not_changed">Not changed</string>
+    <string name="tile_busy">Update running</string>
 </resources>

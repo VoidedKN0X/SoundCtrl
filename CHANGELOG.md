@@ -4,6 +4,21 @@ What changed in each SoundCtrl release. Every release on the [Releases page](htt
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.14.0 (2026-12-23)
+
+Seen on a Galaxy S9 with the code of this version, without headphones and without the Nearby devices permission: the update from 0.13.1 with a changed setting kept, the Noise control tile added and tapped (it opens the app, as it should while that permission is missing), and the Settings page in English dark, German light, French large text and Dutch landscape. Not tried: anything with real headphones, so also not the tile changing the noise control mode.
+
+### Added
+- **A Noise control tile for Quick Settings**, if you add it: each tap goes to the next mode on your last headphones or earbuds (noise cancelling, Ambient Aware, TalkThru; on and off for older headphones). SoundCtrl connects only when you tap and lets go again afterwards, so nothing runs in the background. With the app lock on, the tile opens the app instead. **Needs confirming on real headphones:** it uses the same commands as the app's own noise control.
+
+### Fixed
+- **Largest text sizes:** the names of settings are no longer cut after two lines.
+- **Settings rows:** a switch's icon has the same tile as the rows around it, and rows that only tell you something show their whole text.
+- Text fields ask the keyboard not to learn from what you type.
+
+### Behind the scenes
+- Releases are now signed with APK Signature Scheme v3 as well as v2 (same key: installs as an update). Every release build is checked for unexpected permissions, libraries with known vulnerabilities and logging, and the unit tests run before a release is built.
+
 ## v0.13.1 (2026-12-15)
 
 Checked on a phone with a debug build before this release was published: Back, landscape, large text, Dutch and scrolling the empty screen. The settings switch change is checked in code only.

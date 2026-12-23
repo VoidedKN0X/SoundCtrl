@@ -322,4 +322,11 @@
     <string name="island_reduce_transparency_subtitle">Effen panelen in plaats van glas, niets wazig</string>
     <!-- Easter eggs -->
     <string name="egg_eleven">Deze gaat tot elf 🎸</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_tap">Tik voor de volgende stand</string>
+    <string name="tile_connecting">Verbinden…</string>
+    <string name="tile_not_reached">Niet bereikt</string>
+    <string name="tile_not_changed">Niet gewijzigd</string>
+    <string name="tile_busy">Update bezig</string>
 </resources>

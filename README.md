@@ -31,6 +31,7 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 - **Older headphones:** battery, firmware and noise cancelling on/off.
 - **Speakers:** rename, feedback tones, PartyBoost, Auracast on/off, stereo channel (left, right or both), Find (plays a sound), and Indoor/Outdoor sound on the BoomBox.
 - **Firmware update:** **Check for update** asks Harman's public file server for your model; the download is checked against its MD5. You can also install a file you have, if you give its MD5 and version. Only newer firmware is installed, on a charged (50 % or more) and idle device, with progress, Stop and continuing where it stopped. A download that breaks off is retried by itself and can be resumed: only the missing part is fetched again.
+- **Noise control tile** for Quick Settings, if you add it (edit your Quick Settings and drag it in): each tap goes to the next mode on your last headphones: noise cancelling, Ambient Aware, TalkThru. SoundCtrl connects only when you tap and lets go again afterwards; with the app lock on, the tile opens the app instead.
 - **Settings file:** export SoundCtrl's settings to a file and import them again (no devices, no addresses, nothing of the app lock).
 - **Honest about gaps:** anything whose exact commands couldn't be established for your model shows as **Needs confirming on your device** and is switched off. SoundCtrl never sends guessed commands.
 - **App lock** with its own PIN and optional fingerprint unlock, and **Hide in screenshots** / **Hide in recent apps** (all off until you turn them on).
