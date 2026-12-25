@@ -4,6 +4,27 @@ What changed in each SoundCtrl release. Every release on the [Releases page](htt
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.14.1 (2026-12-25)
+
+Some phones no longer give apps the keys they keep in the phone's separate security chip after a system update. SoundCtrl then forgot your headphones.
+
+Checked before this release was published, on a Samsung Galaxy S9 with test builds shrunk like the released ones, made-up headphones, and stand-ins for a busy and a lost key and for the fingerprint, without internet and without a crash: updating from 0.14.0 with the app lock on, where the remembered headphones stayed, and a list that 0.14.0 had put aside while the key was busy came back; turning the lock off and on again; a busy key, after which the headphones were back; a lost key, where a new list started beside the old one, and both were joined when the key worked again; the way back in with a fingerprint when the PIN's key was lost; damaged settings, which 0.14.0 silently replaced by the standard ones and this version says and keeps, with "Try again" and "Start over"; a damaged lock file, where the PIN still worked; and "Forgot PIN?" to the end. **Only in automatic tests:** a full storage, a lock that can't be turned off or reset because nothing can be saved, and both lock files damaged. **Not tried:** anything with real headphones, the message on Devices that the list can't be opened, because the page asked for a permission first, a phone that really lost its keys and a real fingerprint.
+
+### Fixed
+- **Your PIN works again after a phone update that broke its key.** Some phones lose the key behind the PIN when the system is updated, and then refuse the right PIN. SoundCtrl now says so, and lets you in with your fingerprint or by resetting the lock with your phone's screen lock. What the app keeps stays.
+- **Remembered headphones that can't be opened are kept.** SoundCtrl says so on Devices and keeps trying. When you connect headphones after the key was really lost, a new list starts beside the old one, which stays on the phone.
+- The list of remembered headphones is never saved unencrypted.
+- **A damaged settings file no longer silently turns your settings back to the standard ones.** SoundCtrl now says that it can't read them, with "Try again" and "Start over", and changes nothing meanwhile. Until then what hides something is on and SoundCtrl doesn't connect by itself.
+- **A save that can't be put in its place no longer removes the copy that was there.**
+- "Forgot PIN?" only turns the app lock off once everything it deletes is gone from the phone. When something can't be deleted, the lock stays on and SoundCtrl says so.
+- Turning the app lock off only counts once that is saved. When it can't be, the lock stays on, your PIN keeps working and SoundCtrl says so.
+
+### Changed
+- What can still be opened moves by itself to a new key that isn't in the separate security chip, one step per start, so another system update can't lock it the same way.
+
+### Good to know
+- What was encrypted with a key the phone really lost can't be opened by any version of SoundCtrl. It is kept on the phone in case the key comes back.
+
 ## v0.14.0 (2026-12-23)
 
 Seen on a Galaxy S9 with the code of this version, without headphones and without the Nearby devices permission: the update from 0.13.1 with a changed setting kept, the Noise control tile added and tapped (it opens the app, as it should while that permission is missing), and the Settings page in English dark, German light, French large text and Dutch landscape. Not tried: anything with real headphones, so also not the tile changing the noise control mode.

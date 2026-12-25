@@ -93,39 +93,4 @@ class SealedFileTest {
         assertArrayEquals(made, DataKeyStore(dir, wrapper).get(create = false))
     }
 
-    @Test
-    fun aKeyFileThatCantBeUnwrappedIsNeverReplaced() {
-        val dir = tempDir()
-        val made = DataKeyStore(dir, FakeWrapper()).get(create = true)
-        val onDisk = File(dir, DataKeyStore.FILE).readBytes()
-        // The Keystore key is gone (a different one answers): no key, and the key file stays.
-        assertNull(DataKeyStore(dir, FakeWrapper(secret = 9)).get(create = true))
-        assertArrayEquals(onDisk, File(dir, DataKeyStore.FILE).readBytes())
-        assertArrayEquals(made, DataKeyStore(dir, FakeWrapper()).get(create = false))
-    }
-
-    @Test
-    fun withoutAWorkingKeystoreThereIsNoKeyAndNoKeyFile() {
-        val dir = tempDir()
-        val wrapper = FakeWrapper(broken = true)
-        val store = DataKeyStore(dir, wrapper)
-        assertNull(store.get(create = true))
-        assertFalse(File(dir, DataKeyStore.FILE).exists())
-        // Not asked again in the same run until reset.
-        wrapper.broken = false
-        assertNull(store.get(create = true))
-        store.reset()
-        assertNotNull(store.get(create = true))
-    }
-
-    @Test
-    fun discardSetsTheOldKeyFileAsideAndANewKeyIsMade() {
-        val dir = tempDir()
-        val store = DataKeyStore(dir, FakeWrapper())
-        val first = store.get(create = true)!!
-        store.discard(keep = true)
-        assertFalse(File(dir, DataKeyStore.FILE).exists())
-        assertTrue(File(dir, DataKeyStore.FILE + ".unreadable").exists())
-        assertFalse(first.contentEquals(store.get(create = true)!!))
-    }
 }

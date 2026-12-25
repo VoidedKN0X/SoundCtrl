@@ -18,8 +18,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bluetooth
 import androidx.compose.material.icons.outlined.BluetoothDisabled
 import androidx.compose.material.icons.outlined.Headphones
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Speaker
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -108,7 +111,8 @@ private fun DeviceLists(tick: Int, onOpen: (String, String?, Boolean) -> Unit) {
     // The stored list is read (and decrypted) in the background: wait for it before deciding it's empty.
     val loaded by c.devices.loaded.collectAsStateWithLifecycle()
     LaunchedEffect(tick, loaded) { if (loaded && c.devices.remembered.value.isEmpty() && found.isEmpty()) c.devices.scan() }
-    LaunchedEffect(remembered) {
+    // Also when the settings are read after the list.
+    LaunchedEffect(remembered, settings.autoConnect) {
         val last = remembered.firstOrNull()
         if (!autoTried && settings.autoConnect && last != null && c.devices.session.value == null) {
             autoTried = true
@@ -116,6 +120,16 @@ private fun DeviceLists(tick: Int, onOpen: (String, String?, Boolean) -> Unit) {
         }
     }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp)) {
+        val unreadable by c.devices.unreadable.collectAsStateWithLifecycle()
+        if (unreadable) {
+            Group {
+                GroupRow(stringResource(R.string.unreadable_title), icon = Icons.Outlined.Lock)
+                Text(
+                    stringResource(R.string.unreadable_body), Modifier.padding(start = 20.dp, end = 20.dp, bottom = 16.dp),
+                    style = MaterialTheme.typography.bodyMedium, color = com.vknxworks.soundctrl.ui.theme.CtrlColors.Muted,
+                )
+            }
+        }
         if (remembered.isNotEmpty()) {
             Group(stringResource(R.string.your_devices)) {
                 remembered.forEach { r -> RememberedRow(r) { onOpen(r.address, r.pid, r.le) } }

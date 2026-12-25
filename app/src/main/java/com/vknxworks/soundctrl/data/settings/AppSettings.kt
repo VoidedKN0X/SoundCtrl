@@ -5,8 +5,6 @@ import androidx.annotation.StringRes
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.vknxworks.soundctrl.R
@@ -14,12 +12,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import java.io.File
 import java.io.IOException
 
-val Context.appDataStore: DataStore<Preferences> by preferencesDataStore(name = "soundctrl")
+private val Context.appDataStore: DataStore<Preferences> by preferencesDataStore(name = "soundctrl")
 
 /** How long SoundCtrl can be in the background before the app lock asks again (-1: only after a restart). */
 enum class LockTimeout(@StringRes val label: Int, val millis: Long) {
@@ -49,13 +48,22 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         val removedProtocolLog = booleanPreferencesKey("protocol_log")
     }
 
-    private val prefs: Flow<Preferences> = context.appDataStore.data.catch { e ->
-        if (e is IOException) emit(emptyPreferences()) else throw e
+    /** The settings file. While it can't be read, the standard settings count, with what hides something on, and nothing connects by itself. */
+    val safe = SafePrefs(context.appDataStore, File(context.filesDir, "datastore/soundctrl.preferences_pb")) {
+        it[K.autoConnect] = false
+        it[K.lockTimeout] = LockTimeout.IMMEDIATELY.name
+        it[K.hideScreenshots] = true
+        it[K.hideRecents] = true
     }
+
+    private val prefs: Flow<Preferences> = safe.dataOrCautious
+
+    /** The user's own settings, or null while they can't be read. */
+    suspend fun known(): AppSettings? = prefs.first().takeIf { it !== safe.cautious }?.toSettings()
 
     val settings: StateFlow<AppSettings> = prefs
         .map { it.toSettings() }
-        .stateIn(scope, SharingStarted.Eagerly, AppSettings())
+        .stateIn(scope, SharingStarted.Eagerly, safe.cautious.toSettings())
 
     private fun Preferences.toSettings() = AppSettings(
         autoConnect = this[K.autoConnect] ?: true,
@@ -64,10 +72,18 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         hideRecents = this[K.hideRecents] ?: false,
     )
 
-    /** Saves a change. If the phone's storage fails, the change is dropped instead of closing the app. */
-    suspend fun update(transform: (AppSettings) -> AppSettings) {
-        try {
-            context.appDataStore.edit { p ->
+    /** "Forgot PIN?": every setting goes. False when that couldn't be saved. */
+    suspend fun reset(): Boolean = try {
+        safe.wipe()
+        true
+    } catch (_: IOException) {
+        false
+    }
+
+    /** Saves a change. False, with nothing changed, when that isn't possible (settings that can't be read, a full storage). */
+    suspend fun update(transform: (AppSettings) -> AppSettings): Boolean {
+        return try {
+            safe.edit { p ->
                 val s = transform(p.toSettings())
                 p[K.autoConnect] = s.autoConnect
                 p[K.lockTimeout] = s.lockTimeout.name
@@ -75,8 +91,9 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
                 p[K.hideRecents] = s.hideRecents
                 p.remove(K.removedProtocolLog)
             }
+            true
         } catch (e: IOException) {
-            // Nothing to do: the settings stay as they were.
+            false
         }
     }
 }

@@ -24,7 +24,7 @@ class AppContainer(val context: Context) {
     val vault = LockVault(context, "soundctrl")
 
     /** Remembered devices, scanning and the one open connection. */
-    val devices = Devices(context, appScope)
+    val devices = Devices(context, appScope, settings.safe)
 
     /** Firmware check, download and transfer (one at a time). */
     val updater = Updater(context, appScope)
@@ -43,15 +43,28 @@ class AppContainer(val context: Context) {
     }
 
     /**
+     * The key behind the PIN can't be used any more and the fingerprint doesn't open the lock either. Unlike "Forgot
+     * PIN?" everything stays: nothing is encrypted with that key. The old lock stays until [pin] is saved, so cut off
+     * before that, this can be done again.
+     */
+    suspend fun replaceLostLock(pin: String): Unit = withContext(Dispatchers.Default) { vault.setUp(pin) }
+
+    /**
      * "Forgot PIN?": the PIN can't be recovered, so SoundCtrl's settings and its list of remembered
      * devices are reset and the lock turned off. Nothing on your devices changes.
      */
-    suspend fun forgetEverything() {
+    suspend fun forgetEverything(): Boolean {
         devices.disconnect()
-        devices.forgetAll()
-        settings.update { AppSettings() }
-        vault.disable()
+        // Something stayed: the lock stays too.
+        if (!devices.forgetAllNow() || !settings.reset()) return false
+        // The lock last; when that can't be saved it stays on.
+        try {
+            vault.disable()
+        } catch (_: java.io.IOException) {
+            return false
+        }
         AppLock.markUnlocked()
+        return true
     }
 
     fun onLocked() {

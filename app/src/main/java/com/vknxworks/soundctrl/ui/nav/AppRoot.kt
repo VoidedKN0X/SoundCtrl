@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.only
 
+import com.vknxworks.soundctrl.container
 import com.vknxworks.soundctrl.ui.theme.pulseBackground
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -29,6 +30,7 @@ fun AppRoot() {
     val navController = rememberNavController()
     val navigator = remember(navController) { Navigator(navController) }
     CompositionLocalProvider(LocalNavigator provides navigator) {
+        if (com.vknxworks.soundctrl.ui.lock.AppLock.request == null) com.vknxworks.soundctrl.ui.components.SettingsNotice(androidx.compose.ui.platform.LocalContext.current.container.settings.safe)
         Surface(Modifier.fillMaxSize().pulseBackground(), color = androidx.compose.ui.graphics.Color.Transparent, contentColor = androidx.compose.material3.MaterialTheme.colorScheme.onBackground) {
             NavHost(navController, startDestination = DevicesRoute, modifier = Modifier.windowInsetsPadding(sideInsets())) {
                 composable<DevicesRoute> { DevicesScreen() }

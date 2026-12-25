@@ -50,7 +50,7 @@ fun SettingsFileGroup(settings: AppSettings) {
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
             val ok = runCatching {
-                val text = SettingsFile.export(c.settings.settings.value, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
+                val text = SettingsFile.export(c.settings.known() ?: throw IOException("the settings can't be read"), BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
                 withContext(Dispatchers.IO) {
                     context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray()) } ?: throw IOException("no stream")
                 }
@@ -123,8 +123,8 @@ fun SettingsFileGroup(settings: AppSettings) {
                     TextButton(onClick = {
                         pending = null
                         c.appScope.launch {
-                            c.settings.update { SettingsFile.applied(f, it) }
-                            Toast.makeText(context, R.string.settings_file_imported, Toast.LENGTH_SHORT).show()
+                            val done = c.settings.update { SettingsFile.applied(f, it) }
+                            withContext(Dispatchers.Main) { Toast.makeText(context, if (done) R.string.settings_file_imported else R.string.settings_unreadable_failed, Toast.LENGTH_SHORT).show() }
                         }
                     }) { Text(stringResource(R.string.settings_file_replace), color = CtrlColors.AccentText) }
                 }
