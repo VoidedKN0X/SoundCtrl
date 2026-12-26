@@ -31,6 +31,7 @@ fun AppRoot() {
     val navigator = remember(navController) { Navigator(navController) }
     CompositionLocalProvider(LocalNavigator provides navigator) {
         if (com.vknxworks.soundctrl.ui.lock.AppLock.request == null) com.vknxworks.soundctrl.ui.components.SettingsNotice(androidx.compose.ui.platform.LocalContext.current.container.settings.safe)
+        com.vknxworks.soundctrl.ui.components.NotSavedNotice(androidx.compose.ui.platform.LocalContext.current.container.settings.notSaved)
         Surface(Modifier.fillMaxSize().pulseBackground(), color = androidx.compose.ui.graphics.Color.Transparent, contentColor = androidx.compose.material3.MaterialTheme.colorScheme.onBackground) {
             NavHost(navController, startDestination = DevicesRoute, modifier = Modifier.windowInsetsPadding(sideInsets())) {
                 composable<DevicesRoute> { DevicesScreen() }

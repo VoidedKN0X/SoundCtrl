@@ -299,7 +299,7 @@
     <string name="lock_reset_keep_confirm">Reset the lock</string>
     <string name="lock_try_again">Try again</string>
     <string name="lock_try_pin">Enter the PIN anyway</string>
-    <string name="lock_erase_failed">The app lock is still on: something couldn\'t be deleted. Try again, or clear SoundCtrl\'s storage in Android\'s settings.</string>
+    <string name="lock_erase_failed">The app lock is still on: not everything could be deleted. Try again.</string>
     <string name="settings_unreadable">Your settings can\'t be read</string>
     <string name="settings_unreadable_body">The file with your settings is damaged or empty. Nothing was changed. Until it can be read, the standard settings count, with everything that hides or protects something turned on, and changes to settings aren\'t saved.</string>
     <string name="settings_unreadable_try_again">Try again</string>
@@ -309,4 +309,5 @@
     <string name="settings_unreadable_sure_body">Your own settings have to be made again. Options such as \"Hide in screenshots\" will be off. The damaged file is kept.</string>
     <string name="settings_unreadable_back">Back</string>
     <string name="settings_unreadable_failed">That didn\'t work.</string>
+    <string name="setting_not_saved">Not saved: your phone\'s storage may be full.</string>
 </resources>

@@ -306,6 +306,7 @@
     <string name="lock_enter_pin">Gib deine PIN ein</string>
     <string name="lock_pin_required">Gib deine PIN ein. Sie wird nach einem Neustart und alle 72 Stunden benötigt.</string>
     <string name="lock_wrong_pin">Falsche PIN</string>
+    <string name="lock_saving">Wird gespeichert…</string>
     <string name="lock_too_many">Zu viele Versuche. Versuche es in %1$d s erneut</string>
     <string name="lock_forgot">PIN vergessen?</string>
     <string name="lock_forgot_title">PIN vergessen?</string>
@@ -373,7 +374,7 @@
     <string name="lock_reset_keep_confirm">Zurücksetzen</string>
     <string name="lock_try_again">Erneut versuchen</string>
     <string name="lock_try_pin">Trotzdem die PIN eingeben</string>
-    <string name="lock_erase_failed">Die App-Sperre ist noch an: Etwas konnte nicht gelöscht werden. Versuche es erneut oder lösche den Speicher von SoundCtrl in den Android-Einstellungen.</string>
+    <string name="lock_erase_failed">Die Sperre ist noch an: Nicht alles ist gelöscht. Versuche es erneut.</string>
     <string name="settings_unreadable">Deine Einstellungen können nicht gelesen werden</string>
     <string name="settings_unreadable_body">Die Datei mit deinen Einstellungen ist beschädigt oder leer. Es wurde nichts geändert. Solange sie nicht gelesen werden kann, gelten die Standardeinstellungen, wobei alles eingeschaltet ist, was etwas verbirgt oder schützt, und Änderungen an Einstellungen werden nicht gespeichert.</string>
     <string name="settings_unreadable_try_again">Erneut versuchen</string>
@@ -383,4 +384,5 @@
     <string name="settings_unreadable_sure_body">Deine eigenen Einstellungen musst du neu vornehmen. Optionen wie „In Screenshots verbergen“ sind dann aus. Die beschädigte Datei wird aufbewahrt.</string>
     <string name="settings_unreadable_back">Zurück</string>
     <string name="settings_unreadable_failed">Das hat nicht geklappt.</string>
+    <string name="setting_not_saved">Nicht gespeichert: Der Speicher ist vielleicht voll.</string>
 </resources>

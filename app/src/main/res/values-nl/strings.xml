@@ -282,6 +282,7 @@
     <string name="lock_enter_pin">Geef je pincode in</string>
     <string name="lock_pin_required">Geef je pincode in. Dat is nodig na een herstart en om de 72 uur.</string>
     <string name="lock_wrong_pin">Verkeerde pincode</string>
+    <string name="lock_saving">Opslaan…</string>
     <string name="lock_too_many">Te veel pogingen. Probeer opnieuw over %1$d s</string>
     <string name="lock_forgot">Pincode vergeten?</string>
     <string name="lock_forgot_title">Je pincode vergeten?</string>
@@ -349,7 +350,7 @@
     <string name="lock_reset_keep_confirm">Opnieuw instellen</string>
     <string name="lock_try_again">Opnieuw proberen</string>
     <string name="lock_try_pin">Toch de pincode invoeren</string>
-    <string name="lock_erase_failed">De app-vergrendeling staat nog aan: iets kon niet verwijderd worden. Probeer het opnieuw, of wis de opslag van SoundCtrl in de instellingen van Android.</string>
+    <string name="lock_erase_failed">De vergrendeling staat nog aan: niet alles is gewist. Probeer opnieuw.</string>
     <string name="settings_unreadable">Je instellingen kunnen niet gelezen worden</string>
     <string name="settings_unreadable_body">Het bestand met je instellingen is beschadigd of leeg. Er is niets gewijzigd. Zolang het niet gelezen kan worden, gelden de standaardinstellingen, met alles wat iets verbergt of beschermt ingeschakeld, en worden wijzigingen van instellingen niet bewaard.</string>
     <string name="settings_unreadable_try_again">Opnieuw proberen</string>
@@ -359,4 +360,5 @@
     <string name="settings_unreadable_sure_body">Je moet je eigen instellingen opnieuw maken. Opties zoals \"Verbergen in screenshots\" staan dan uit. Het beschadigde bestand wordt bewaard.</string>
     <string name="settings_unreadable_back">Terug</string>
     <string name="settings_unreadable_failed">Dat is niet gelukt.</string>
+    <string name="setting_not_saved">Niet opgeslagen: de opslag is misschien vol.</string>
 </resources>

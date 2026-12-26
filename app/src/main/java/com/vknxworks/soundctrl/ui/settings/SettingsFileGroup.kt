@@ -17,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import com.vknxworks.soundctrl.BuildConfig
 import com.vknxworks.soundctrl.R
@@ -42,6 +43,7 @@ import java.time.OffsetDateTime
 @Composable
 fun SettingsFileGroup(settings: AppSettings) {
     val context = LocalContext.current
+    val texts = LocalResources.current
     val c = context.container
     val scope = rememberCoroutineScope()
     var pending by remember { mutableStateOf<SettingsFileContent?>(null) }
@@ -50,7 +52,11 @@ fun SettingsFileGroup(settings: AppSettings) {
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
             val ok = runCatching {
-                val text = SettingsFile.export(c.settings.known() ?: throw IOException("the settings can't be read"), BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
+                val own = c.settings.known() ?: run {
+                    withContext(Dispatchers.IO) { com.vknxworks.soundctrl.data.ChosenFile.deleteIfEmpty(context.contentResolver, uri) }
+                    throw IOException("the settings can't be read")
+                }
+                val text = SettingsFile.export(own, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
                 withContext(Dispatchers.IO) {
                     context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray()) } ?: throw IOException("no stream")
                 }
@@ -102,11 +108,11 @@ fun SettingsFileGroup(settings: AppSettings) {
     pending?.let { f ->
         val after = SettingsFile.applied(f, settings)
         val changes = buildList {
-            fun onOff(v: Boolean) = context.getString(if (v) R.string.settings_file_on else R.string.settings_file_off)
-            if (after.autoConnect != settings.autoConnect) add(context.getString(R.string.settings_file_change, context.getString(R.string.auto_connect), onOff(settings.autoConnect), onOff(after.autoConnect)))
-            if (after.lockTimeout != settings.lockTimeout) add(context.getString(R.string.settings_file_change, context.getString(R.string.lock_again), context.getString(settings.lockTimeout.label), context.getString(after.lockTimeout.label)))
-            if (after.hideScreenshots != settings.hideScreenshots) add(context.getString(R.string.settings_file_change, context.getString(R.string.hide_screenshots), onOff(settings.hideScreenshots), onOff(after.hideScreenshots)))
-            if (after.hideRecents != settings.hideRecents) add(context.getString(R.string.settings_file_change, context.getString(R.string.hide_recents), onOff(settings.hideRecents), onOff(after.hideRecents)))
+            fun onOff(v: Boolean) = texts.getString(if (v) R.string.settings_file_on else R.string.settings_file_off)
+            if (after.autoConnect != settings.autoConnect) add(texts.getString(R.string.settings_file_change, texts.getString(R.string.auto_connect), onOff(settings.autoConnect), onOff(after.autoConnect)))
+            if (after.lockTimeout != settings.lockTimeout) add(texts.getString(R.string.settings_file_change, texts.getString(R.string.lock_again), texts.getString(settings.lockTimeout.label), texts.getString(after.lockTimeout.label)))
+            if (after.hideScreenshots != settings.hideScreenshots) add(texts.getString(R.string.settings_file_change, texts.getString(R.string.hide_screenshots), onOff(settings.hideScreenshots), onOff(after.hideScreenshots)))
+            if (after.hideRecents != settings.hideRecents) add(texts.getString(R.string.settings_file_change, texts.getString(R.string.hide_recents), onOff(settings.hideRecents), onOff(after.hideRecents)))
         }
         CtrlAlertDialog(
             onDismissRequest = { pending = null },
