@@ -130,7 +130,8 @@ fun SettingsFileGroup(settings: AppSettings) {
                         pending = null
                         c.appScope.launch {
                             val done = c.settings.update { SettingsFile.applied(f, it) }
-                            withContext(Dispatchers.Main) { Toast.makeText(context, if (done) R.string.settings_file_imported else R.string.settings_unreadable_failed, Toast.LENGTH_SHORT).show() }
+                            // What couldn't be saved says so itself.
+                            if (done) withContext(Dispatchers.Main) { Toast.makeText(context, R.string.settings_file_imported, Toast.LENGTH_SHORT).show() }
                         }
                     }) { Text(stringResource(R.string.settings_file_replace), color = CtrlColors.AccentText) }
                 }
