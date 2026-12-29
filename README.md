@@ -36,7 +36,8 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 - **Honest about gaps:** anything whose exact commands couldn't be established for your model shows as **Needs confirming on your device** and is switched off. SoundCtrl never sends guessed commands.
 - **App lock** with its own PIN and optional fingerprint unlock, and **Hide in screenshots** / **Hide in recent apps** (all off until you turn them on).
 - **In English, Dutch, French or German:** SoundCtrl follows your phone's language. With the phone set to Dutch it is in Dutch (written for Flanders, informal "je"), set to French it is in French (formal "vous", as Android itself), set to German it is in German (informal "du"); otherwise English. You can also pick one of these for SoundCtrl alone under Android's Settings > Apps > SoundCtrl > Language. Model names, units and technical terms stay as they are.
-- **Ctrl / Pulse look**, shared by every Ctrl app: dark and light, high contrast, one accent colour per app (or your wallpaper's), your phone's own font and JetBrains Mono.
+- **Ctrl Tonal look**, shared by every Ctrl app: dark and light, following your phone's dark theme setting, one accent colour per app (or your wallpaper's), your phone's own fonts.
+- **Short vibrations** when you flip a switch or type your PIN; a firmer one after a wrong PIN. They are Android's own touch feedback, which has its setting in Android
 
 Not part of SoundCtrl: PersoniFi, JBL or Harman accounts and cloud features, product pictures, Spotify and light-show features, and per-app EQ.
 
@@ -177,8 +178,6 @@ You need [Android Studio](https://developer.android.com/studio), or JDK 17 or ne
 
 SoundCtrl is free and open source. If it's useful to you, you can support development on [GitHub Sponsors](https://github.com/sponsors/VoidedKN0X). Please report bugs and ideas with the [bug report and feature request forms](https://github.com/VoidedKN0X/SoundCtrl/issues/new/choose); reports of what works on your model are especially welcome. Starring the repo helps too.
 
-Found a security problem? Please don't open a public issue; see [SECURITY.md](SECURITY.md).
-
 ## The Ctrl series
 
 Native apps for self-hosted services and everyday tools, all with the same design. Most of them exist for Android and for Linux phones (postmarketOS / Phosh). The Android apps install from their Releases page or the [CtrlF-Droid](https://github.com/VoidedKN0X/CtrlF-Droid) F-Droid repo, the Linux apps with apk from the [Ctrl apk repository](https://github.com/VoidedKN0X/ctrl-apk).
@@ -242,4 +241,4 @@ Native apps for self-hosted services and everyday tools, all with the same desig
 
 SoundCtrl is licensed under the [GNU General Public License v3.0](LICENSE). © VKNXWorks
 
-Font, bundled in the app (nothing is downloaded): [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), under the SIL Open Font License 1.1 ([FONT-LICENSE-JetBrainsMono.txt](FONT-LICENSE-JetBrainsMono.txt)). Everything else uses your phone's own font.
+The app uses your phone's own fonts; none are bundled.
