@@ -6,6 +6,8 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 
 ## v0.14.3 (2026-12-31)
 
+Checked before this release was published, with builds shrunk like the released one, without network permission, with made-up headphones, and without a crash. **On a Samsung Galaxy S9:** updated from 0.14.2 with the app lock on, where a wrong PIN was refused and the PIN and the list of devices stayed; "Forgot PIN?" read to its end in German with the largest text, upright and on its side, and left with "Cancel"; the app lock turned off and on again, with a restart after each. **On an Android emulator:** the same question in German, English, Dutch and French with the largest text, upright and on its side, to its last word, where 0.14.2 cut it off on its side. **Not tried:** real headphones or speakers.
+
 ### Fixed
 - **With large text or the phone on its side, a question uses more of the screen and scrolls as a whole,** so that a long one can be read to its end. Buttons that don't fit beside each other stand under each other.
 - With large text, titles get more lines instead of ending in dots.
