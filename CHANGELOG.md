@@ -4,6 +4,13 @@ What changed in each SoundCtrl release. Every release on the [Releases page](htt
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.14.4 (2027-01-01)
+
+Checked before this release was published, without headphones or a speaker, with builds that can't use the network and are shrunk like the released one, and without a crash. **On a Samsung Galaxy S9:** updated from 0.14.3 with the app lock on, where a wrong PIN was refused and the right one opened the app. Also there: the list "Lock again" of the app lock, in six text sizes on its side and in three upright: opened, an entry tapped, scrolled to its last line and closed with Back. Not tried: real headphones and a real fingerprint.
+
+### Fixed
+- **A panel that fills almost the whole screen reacts to taps.** In two of the Ctrl apps, such a panel took no tap and didn't close with Back, with the phone on its side or with large text. SoundCtrl has the same kind of panel; a narrow strip above it stays free now.
+
 ## v0.14.3 (2026-12-31)
 
 Checked before this release was published, with builds shrunk like the released one, without network permission, with made-up headphones, and without a crash. **On a Samsung Galaxy S9:** updated from 0.14.2 with the app lock on, where a wrong PIN was refused and the PIN and the list of devices stayed; "Forgot PIN?" read to its end in German with the largest text, upright and on its side, and left with "Cancel"; the app lock turned off and on again, with a restart after each. **On an Android emulator:** the same question in German, English, Dutch and French with the largest text, upright and on its side, to its last word, where 0.14.2 cut it off on its side. **Not tried:** real headphones or speakers.
